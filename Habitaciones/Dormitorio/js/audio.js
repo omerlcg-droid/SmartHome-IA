@@ -1,6 +1,6 @@
-import { AudioClassifier, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-audio@0.10.35/audio_bundle.mjs';
+import { AudioClassifier, FilesetResolver } from '@mediapipe/tasks-audio';
 import { setDevice } from './dispositivos.js';
-import { extractAudioFeatures, predictAudioFeatures, hasCustomAudioModel } from './entrenamiento.js';
+import { extractAudioFeatures, predictAudioFeatures, hasCustomAudioModel, loadCustomAudioModel } from './entrenamiento.js';
 
 const AUDIO_WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-audio@0.10.35/wasm';
 const YAMNET_MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/1/yamnet.tflite';
@@ -256,6 +256,8 @@ export async function startAudioControl() {
       audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false }
     });
     if (!classifier) classifier = await loadYamnet();
+    // Si el usuario entrenó un modelo personalizado previamente, se recupera al activar el micrófono.
+    await loadCustomAudioModel();
     $('yamnet-label').textContent = 'YAMNet · 521 categorías listo';
     await connectAudioGraph();
     running = true;

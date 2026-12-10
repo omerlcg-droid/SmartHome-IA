@@ -5,6 +5,16 @@ let samples = loadSamples();
 let model = null;
 let training = false;
 
+let tensorflowPromise = null;
+async function getTensorFlow() {
+  tensorflowPromise ||= import('@tensorflow/tfjs').then(async (module) => {
+    const tf = module.default && module.default.ready ? module.default : module;
+    await tf.ready();
+    return tf;
+  });
+  return tensorflowPromise;
+}
+
 function loadSamples() {
   try {
     const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -79,10 +89,9 @@ export function hasCustomAudioModel() {
 }
 
 export async function loadCustomAudioModel() {
-  if (!window.tf) return false;
   try {
-    await window.tf.ready();
-    model = await window.tf.loadLayersModel(MODEL_KEY);
+    const tf = await getTensorFlow();
+    model = await tf.loadLayersModel(MODEL_KEY);
     const accuracyNode = document.getElementById('training-accuracy');
     if (accuracyNode) accuracyNode.textContent = 'Cargado';
     updateTrainingUI('Modelo personalizado cargado desde el almacenamiento de este navegador.');
@@ -175,11 +184,12 @@ export async function recordTrainingSample(label) {
 }
 
 export async function predictAudioFeatures(features) {
-  if (!model || !window.tf) return null;
+  if (!model) return null;
   let input;
   let prediction;
   try {
-    input = window.tf.tensor2d([features], [1, FEATURE_COUNT]);
+    const tf = await getTensorFlow();
+    input = tf.tensor2d([features], [1, FEATURE_COUNT]);
     prediction = model.predict(input);
     const values = await prediction.data();
     return { clap: Number(values[0] || 0), other: Number(values[1] || 0) };
@@ -194,17 +204,16 @@ export async function predictAudioFeatures(features) {
 
 export async function trainCustomAudioModel() {
   if (training) return;
-  if (!window.tf) throw new Error('TensorFlow.js no se cargó. Comprueba tu conexión a Internet.');
   const clapSamples = samples.filter((sample) => sample.label === 'clap');
   const otherSamples = samples.filter((sample) => sample.label === 'other');
   if (clapSamples.length < 3 || otherSamples.length < 3) {
     throw new Error('Graba al menos 3 muestras por categoría antes de entrenar.');
   }
+  const tf = await getTensorFlow();
 
   training = true;
   updateTrainingUI('Preparando datos de entrenamiento…');
   setProgress(5);
-  const tf = window.tf;
   let xs;
   let ys;
   let nextModel;
@@ -286,5 +295,5 @@ export function initTrainingUI() {
     catch (error) { window.dispatchEvent(new CustomEvent('smarthome:toast', { detail: { message: error.message, type: 'error' } })); }
     finally { button.innerHTML = 'Entrenar modelo <span>↗</span>'; updateTrainingUI(); }
   });
-  loadCustomAudioModel();
+  // TensorFlow.js se carga al activar audio/entrenamiento, no al abrir la pantalla.
 }
