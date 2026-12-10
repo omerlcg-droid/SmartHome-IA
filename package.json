@@ -1,24 +1,26 @@
-
 {
   "name": "smarthome-ia",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Sistema inteligente de automatización del hogar mediante reconocimiento de gestos y sonidos.",
   "type": "module",
+  "description": "SmartHome IA: aplicación web de automatización doméstica con Vite, MediaPipe y TensorFlow.js",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host 0.0.0.0 --open /index.html",
+    "dev:dormitorio": "vite --host 0.0.0.0 --open /Habitaciones/Dormitorio/Dormitorio.html",
     "build": "vite build",
-    "preview": "vite preview"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/omerlcg-droid/SmartHome-IA.git"
+    "preview": "vite preview --host 0.0.0.0",
+    "check": "node scripts/validate-dormitorio.mjs",
+    "start": "vite --host 0.0.0.0 --open /index.html"
   },
   "dependencies": {
-    "@mediapipe/tasks-vision": "^1.3.0",
-    "@tensorflow/tfjs": "^4.22.0"
+    "@mediapipe/tasks-audio": "0.10.35",
+    "@mediapipe/tasks-vision": "0.10.35",
+    "@tensorflow/tfjs": "4.22.0"
   },
   "devDependencies": {
-    "vite": "^8.4.2"
+    "vite": "^6.4.6"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
