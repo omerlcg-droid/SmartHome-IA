@@ -1,0 +1,24 @@
+
+{
+  "name": "smarthome-ia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema inteligente de automatización del hogar mediante reconocimiento de gestos y sonidos.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/omerlcg-droid/SmartHome-IA.git"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.3.0",
+    "@tensorflow/tfjs": "^4.22.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}
