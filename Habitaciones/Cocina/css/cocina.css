@@ -1,0 +1,542 @@
+
+:root {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #e5eaf2;
+    background: #101827;
+    font-synthesis: none;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 85% 5%, #24344c 0, transparent 30%),
+        #101827;
+}
+
+button {
+    font: inherit;
+}
+
+.kitchen-container {
+    width: min(1150px, 92%);
+    margin: auto;
+    padding: 40px 0;
+}
+
+.kitchen-header,
+.section-heading,
+.device-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.kitchen-header {
+    margin-bottom: 35px;
+}
+
+.eyebrow,
+.panel-tag {
+    color: #8ba5c8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.kitchen-header h1 {
+    font-size: 34px;
+    margin: 8px 0 4px;
+}
+
+.kitchen-header p,
+.device-info p {
+    color: #91a0b5;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #b8c7d9;
+    font-size: 13px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: #35d39a;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #35d39a;
+}
+
+.welcome-panel {
+    min-height: 205px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 35px;
+    border: 1px solid #344762;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #1e3552, #17263b);
+    margin-bottom: 40px;
+}
+
+.welcome-panel h2 {
+    font-size: clamp(25px, 4vw, 36px);
+    margin: 15px 0 10px;
+}
+
+.welcome-panel p {
+    max-width: 550px;
+    color: #b4c4d9;
+    line-height: 1.6;
+}
+
+.welcome-icon {
+    font-size: 85px;
+    color: #82a9db;
+    padding: 20px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 22px;
+    margin-top: 7px;
+}
+
+.device-count {
+    color: #91a0b5;
+    font-size: 13px;
+}
+
+.devices-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.device-card {
+    background: #1b2739;
+    border: 1px solid #344154;
+    border-radius: 15px;
+    padding: 22px;
+    transition: .2s ease;
+}
+
+.device-card:hover {
+    border-color: #6886ae;
+    transform: translateY(-3px);
+}
+
+.device-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 25px;
+}
+
+.light-icon {
+    background: #55452a;
+    color: #ffd27a;
+}
+
+.microwave-icon {
+    background: #25485b;
+    color: #83d9f3;
+}
+
+.door-icon {
+    background: #49375f;
+    color: #d2a9ff;
+}
+
+.device-status {
+    color: #91a0b5;
+    font-size: 12px;
+}
+
+.device-status.active {
+    color: #35d39a;
+}
+
+.device-info {
+    margin: 24px 0 20px;
+}
+
+.device-info h3 {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.device-info p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.device-button {
+    width: 100%;
+    padding: 12px;
+    color: #fff;
+    background: #315e94;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.device-button:hover {
+    background: #427bbd;
+}
+
+.gesture-info {
+    border-top: 1px solid #344154;
+    margin-top: 20px;
+    padding-top: 16px;
+}
+
+.gesture-info span {
+    color: #85a8d1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.gesture-info p {
+    color: #a6b3c4;
+    font-size: 12px;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+.activity-section {
+    margin-top: 42px;
+}
+
+.clear-button {
+    background: transparent;
+    border: 1px solid #43536b;
+    color: #b5c4d7;
+    padding: 8px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.activity-list {
+    background: #1b2739;
+    border: 1px solid #344154;
+    border-radius: 13px;
+    padding: 18px;
+}
+
+.empty-message {
+    color: #8494aa;
+    text-align: center;
+    padding: 15px;
+    font-size: 13px;
+}
+
+.activity-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #344154;
+    font-size: 13px;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-item time {
+    color: #8494aa;
+    white-space: nowrap;
+}
+
+.kitchen-footer {
+    margin-top: 45px;
+    text-align: center;
+    color: #728197;
+    font-size: 12px;
+}
+
+@media (max-width: 850px) {
+    .devices-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 580px) {
+    .kitchen-container {
+        width: 94%;
+        padding: 25px 0;
+    }
+
+    .kitchen-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .welcome-panel {
+        padding: 25px;
+    }
+
+    .welcome-icon {
+        display: none;
+    }
+
+    .devices-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ========================================
+   PANEL DE RECONOCIMIENTO DE GESTOS
+======================================== */
+
+.camara-panel {
+    background: #172033;
+    border: 1px solid #293750;
+    border-radius: 16px;
+    padding: 22px;
+    margin: 25px 0;
+}
+
+.camara-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.camara-header h2 {
+    margin: 0 0 6px;
+}
+
+.camara-header p {
+    color: #aab6ca;
+    margin: 0;
+}
+
+.estado-camara {
+    background: #3a2730;
+    color: #ff9b9b;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.estado-camara.activa {
+    background: #193c32;
+    color: #72e6b2;
+}
+
+.camara-contenedor {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    margin: auto;
+    background: #080d18;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+}
+
+#camaraCocina {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+.camara-controles {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.camara-controles button {
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #3478f6;
+    color: white;
+    font-weight: 600;
+}
+
+.camara-controles button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.gesto-detectado {
+    color: #aab6ca;
+    margin: 18px 0 0;
+    text-align: center;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .camara-panel {
+        padding: 15px;
+    }
+
+    .camara-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* ========================================
+   PANEL DE RECONOCIMIENTO DE AUDIO
+======================================== */
+
+.audio-panel {
+    background: #172033;
+    border: 1px solid #293750;
+    border-radius: 16px;
+    padding: 22px;
+    margin: 25px 0;
+}
+
+.audio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.audio-header h2 {
+    margin: 0 0 6px;
+}
+
+.audio-header p {
+    color: #aab6ca;
+    margin: 0;
+}
+
+.estado-audio {
+    background: #3a2730;
+    color: #ff9b9b;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.estado-audio.activa {
+    background: #193c32;
+    color: #72e6b2;
+}
+
+.audio-indicador {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #0e1728;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.audio-icono {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    background: #253958;
+    border-radius: 50%;
+    font-size: 25px;
+}
+
+.audio-info strong {
+    color: #fff;
+}
+
+.audio-info p {
+    margin: 5px 0 0;
+    color: #aab6ca;
+    font-size: 14px;
+}
+
+.audio-controles {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.audio-controles button {
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #3478f6;
+    color: white;
+    font-weight: 600;
+}
+
+.audio-controles button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .audio-panel {
+        padding: 15px;
+    }
+
+    .audio-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+.camara-contenedor {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    margin: auto;
+    background: #080d18;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+}
+
+#camaraCocina,
+#canvasMano {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#camaraCocina {
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+#canvasMano {
+    transform: scaleX(-1);
+    pointer-events: none;
+}
