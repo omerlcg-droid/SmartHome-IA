@@ -9,13 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" defer></script>
+  <link rel="stylesheet" href="./css/style.css">
 </head>
 <body class="dark-mode">
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#inicio" aria-label="SmartHome IA inicio">
+      <a class="brand" href="../../index.html" data-route="home" aria-label="Volver al inicio de SmartHome IA">
         <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
         <span><strong>smart<span>home</span></strong><small>INTELLIGENCE</small></span>
       </a>
@@ -40,7 +39,7 @@
     <main class="main-content" id="inicio">
       <header class="topbar">
         <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Abrir menú">☰</button>
-        <div class="breadcrumb">Hogar <span>/</span> Espacios <span>/</span> <b>Dormitorio</b></div>
+        <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="../../index.html" data-route="home">Hogar</a><span>/</span><a href="../../index.html#habitaciones" data-route="spaces">Espacios</a><span>/</span><b aria-current="page">Dormitorio</b></nav>
         <div class="top-actions">
           <div class="system-status"><i class="online-dot"></i><span>Sistema local activo</span></div>
           <button class="icon-button" id="theme-toggle" title="Cambiar tema" aria-label="Cambiar tema">☼</button>
@@ -314,6 +313,6 @@
     </main>
   </div>
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>

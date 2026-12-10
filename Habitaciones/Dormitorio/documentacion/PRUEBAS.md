@@ -14,7 +14,7 @@ Comprueba rutas locales, imports relativos, IDs del DOM utilizados por JavaScrip
 
 | Nº | Prueba | Resultado esperado |
 |---:|---|---|
-| 1 | Abrir `http://localhost:5500` | La interfaz carga con estilos y sin 404 en módulos locales |
+| 1 | Abrir `http://localhost:5173/Habitaciones/Dormitorio/Dormitorio.html` | La interfaz carga con estilos y sin 404 en módulos locales |
 | 2 | Cambiar el tema | Se actualiza el tema y persiste tras recargar |
 | 3 | Activar cada interruptor manual | La tarjeta, la escena y el historial reflejan el nuevo estado |
 | 4 | Abrir la ventana | La etiqueta cambia y la temperatura tiende a bajar |
@@ -43,4 +43,9 @@ El test automatizado no puede conceder permisos físicos ni comprobar la calidad
 - El módulo de cámara solicita 1280 × 720 como resolución preferida.
 - El contenedor de cámara amplía la vista, conserva la proporción y utiliza `object-fit: contain` para no recortar la mano.
 
-La validación automática no sustituye la prueba con cámara y micrófono reales. Para verificar la captura, prueba Chrome o Edge desde `http://localhost:5500`, autoriza la cámara y mantén la mano completa dentro del encuadre.
+La validación automática no sustituye la prueba con cámara y micrófono reales. Para verificar la captura, prueba Chrome o Edge desde `http://localhost:5173/Habitaciones/Dormitorio/Dormitorio.html`, autoriza la cámara y mantén la mano completa dentro del encuadre.
+
+
+## Verificación Vite
+
+Desde `E:\SmartHome-IA`, ejecuta `npm run check`, `npm run dev:dormitorio` y `npm run build`. La compilación incorpora `index.html` del portal si está presente y mantiene el dormitorio como entrada multipágina.

@@ -1,4 +1,4 @@
-import { FilesetResolver, HandLandmarker } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35/vision_bundle.mjs';
+import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision';
 import { setDevice } from './dispositivos.js';
 
 const WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35/wasm';
