@@ -242,3 +242,13 @@ body.dark-mode .gesture-card .camera-stage{border-color:#416276;box-shadow:inset
 
 .finger-demo b{font:800 19px 'Manrope',sans-serif;color:#b78647}
 body.dark-mode .finger-demo b{color:#e0bb70}
+
+
+/* Navegación jerárquica: el logo y las migas regresan al inicio global. */
+.breadcrumb{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.breadcrumb a{color:#6f8993;font-weight:600;transition:color .18s ease}
+.breadcrumb a:hover{color:#238f99;text-decoration:underline;text-underline-offset:3px}
+.breadcrumb b{color:#29495a}
+body.dark-mode .breadcrumb a{color:#9cb6bf}
+body.dark-mode .breadcrumb a:hover{color:#79d2d2}
+body.dark-mode .breadcrumb b{color:#e4efec}

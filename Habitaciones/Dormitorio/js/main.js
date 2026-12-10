@@ -1,3 +1,4 @@
+import './navegacion.js';
 import { getState, getTemperature, getDeviceMeta, setDevice } from './dispositivos.js';
 import { initRoom } from './casa.js';
 import { initHistory } from './historial.js';
