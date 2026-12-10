@@ -1,0 +1,540 @@
+
+/* =================================
+   CONFIGURACIÓN GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+:root {
+    --primary: #6258e8;
+    --primary-dark: #4940c4;
+    --text: #172033;
+    --muted: #788196;
+    --white: #ffffff;
+}
+
+
+/* =================================
+   ENCABEZADO
+================================= */
+
+.header {
+    width: 100%;
+    min-height: 85px;
+    padding: 15px 7%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    border-bottom: 1px solid #e8eaf1;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    color: white;
+    border-radius: 14px;
+    font-size: 30px;
+}
+
+.brand h1 {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.brand h1 span,
+.footer-brand h3 span {
+    color: var(--primary);
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.navigation {
+    display: flex;
+    gap: 30px;
+}
+
+.navigation a {
+    font-size: 14px;
+    font-weight: 600;
+    color: #5d6577;
+    transition: 0.3s;
+}
+
+.navigation a:hover {
+    color: var(--primary);
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #279b68;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #20c77a;
+}
+
+
+/* =================================
+   HERO
+================================= */
+
+.hero {
+    min-height: 410px;
+    margin: 35px 7%;
+    padding: 55px 7%;
+    border-radius: 25px;
+    background: linear-gradient(120deg, #262c62, #6258e8);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    color: white;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.section-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.hero .section-tag {
+    color: #c7c5ff;
+}
+
+.hero h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero h2 span {
+    display: block;
+    color: #c5c3ff;
+}
+
+.hero p {
+    max-width: 520px;
+    line-height: 1.8;
+    color: #e0e2ff;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+.primary-btn {
+    display: inline-block;
+    padding: 14px 23px;
+    border-radius: 10px;
+    background: white;
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px #151a4a55;
+}
+
+.hero-visual {
+    width: 270px;
+    height: 270px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #ffffff19;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.house-icon {
+    font-size: 125px;
+}
+
+.floating-icon {
+    position: absolute;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    background: white;
+    border-radius: 18px;
+    font-size: 28px;
+    box-shadow: 0 10px 25px #151a4a33;
+}
+
+.icon-one {
+    top: 5px;
+    right: 5px;
+}
+
+.icon-two {
+    bottom: 10px;
+    left: 0;
+}
+
+.icon-three {
+    bottom: 0;
+    right: 5px;
+}
+
+
+/* =================================
+   CARACTERÍSTICAS
+================================= */
+
+.features {
+    margin: 45px 7%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #eaecf3;
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px #202b5010;
+}
+
+.feature-card > span {
+    font-size: 30px;
+}
+
+.feature-card h3 {
+    margin: 14px 0 8px;
+    font-size: 17px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 13px;
+}
+
+
+/* =================================
+   HABITACIONES
+================================= */
+
+.rooms-section {
+    margin: 75px 7%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.section-heading h2 {
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.room-counter {
+    background: #ebeaff;
+    color: var(--primary);
+    padding: 11px 16px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.room-card {
+    background: white;
+    border: 1px solid #e9ebf2;
+    border-radius: 17px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.room-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px #252c5015;
+}
+
+.room-image {
+    height: 165px;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.room-image > span:first-child {
+    font-size: 75px;
+    filter: drop-shadow(0 8px 8px #00000015);
+}
+
+.sala-image {
+    background: linear-gradient(135deg, #e5e1ff, #c6c2ff);
+}
+
+.bedroom-image {
+    background: linear-gradient(135deg, #e4f0ff, #c4d9ff);
+}
+
+.kitchen-image {
+    background: linear-gradient(135deg, #ffefd9, #ffdbac);
+}
+
+.bathroom-image {
+    background: linear-gradient(135deg, #d9f5f5, #b7e5e8);
+}
+
+.room-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #d7f8e7;
+    color: #168a55;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.room-badge.pending {
+    background: #fff0d5;
+    color: #ad771c;
+}
+
+.room-info {
+    padding: 20px;
+}
+
+.room-number {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.room-info h3 {
+    margin: 10px 0;
+    font-size: 19px;
+}
+
+.room-info p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    min-height: 60px;
+}
+
+.room-link {
+    display: inline-block;
+    margin-top: 17px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+/* =================================
+   SOBRE EL PROYECTO
+================================= */
+
+.about-section {
+    margin: 75px 7%;
+    padding: 45px;
+    border-radius: 20px;
+    background: #eae9ff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.about-content {
+    max-width: 650px;
+}
+
+.about-content h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.about-content p {
+    color: #687087;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.about-icon {
+    font-size: 95px;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    padding: 35px 7%;
+    background: #202447;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-brand h3 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.footer-brand p,
+.footer > p {
+    color: #b9bdd1;
+    font-size: 12px;
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 1050px) {
+
+    .rooms-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    .header {
+        flex-wrap: wrap;
+    }
+
+    .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-visual {
+        width: 210px;
+        height: 210px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .about-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .rooms-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .system-status {
+        display: none;
+    }
+
+    .hero {
+        margin: 20px 4%;
+        padding: 35px 20px;
+    }
+
+    .rooms-section,
+    .features,
+    .about-section {
+        margin-left: 4%;
+        margin-right: 4%;
+    }
+
+}

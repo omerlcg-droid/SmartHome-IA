@@ -1,11 +1,441 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#101827">
+
+    <title>SmartHome-IA | Cocina</title>
+
+    <link rel="stylesheet" href="css/cocina.css">
 </head>
+
 <body>
-    
+
+    <div class="kitchen-container">
+
+        <!-- ==================================
+             ENCABEZADO
+        =================================== -->
+
+        <header class="kitchen-header">
+            <div>
+                <span class="eyebrow">SMARTHOME-IA / AMBIENTES</span>
+                <h1>Cocina</h1>
+                <p>Control inteligente de tu espacio</p>
+            </div>
+
+            <div class="header-actions">
+
+                <a href="../../index.html" class="back-home">
+                    ← Volver al inicio
+                </a>
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    Sistema activo
+                </div>
+
+            </div>
+        </header>
+
+        <!-- NAVEGACIÓN ENTRE AMBIENTES -->
+        <nav class="environment-navigation">
+
+            <div class="environment-heading">
+                <span class="eyebrow">SMART HOME</span>
+                <h2>Mis ambientes</h2>
+            </div>
+
+            <div class="environment-list">
+
+                <a href="Cocina.html" class="environment-link active" aria-current="page">
+
+                    <span class="environment-icon">🍳</span>
+
+                    <span class="environment-text">
+                        <strong>Cocina</strong>
+                        <small>Ambiente actual</small>
+                    </span>
+
+                    <span class="environment-indicator"></span>
+
+                </a>
+
+
+                <a href="../Sala/Sala.html" class="environment-link">
+
+                    <span class="environment-icon">🛋️</span>
+
+                    <span class="environment-text">
+                        <strong>Sala</strong>
+                        <small>Área social</small>
+                    </span>
+
+                </a>
+
+
+                <a href="../Dormitorio/Dormitorio.html" class="environment-link">
+
+                    <span class="environment-icon">🛏️</span>
+
+                    <span class="environment-text">
+                        <strong>Dormitorio</strong>
+                        <small>Área de descanso</small>
+                    </span>
+
+                </a>
+
+            </div>
+
+        </nav>
+
+        <!-- ==================================
+             NAVEGACIÓN PRINCIPAL
+        =================================== -->
+
+        <nav class="main-navigation" aria-label="Navegación de Cocina">
+
+            <a href="#inicio" class="nav-link active">
+                <span>⌂</span> Inicio
+            </a>
+
+            <a href="#dispositivos" class="nav-link">
+                <span>▣</span> Dispositivos
+            </a>
+
+            <a href="#gestos" class="nav-link">
+                <span>✋</span> Gestos
+            </a>
+
+            <a href="#audio" class="nav-link">
+                <span>♫</span> Audio
+            </a>
+
+            <a href="#actividad" class="nav-link">
+                <span>◷</span> Actividad
+            </a>
+
+        </nav>
+
+
+        <main>
+
+            <!-- ==================================
+                 INICIO / BIENVENIDA
+            =================================== -->
+
+            <section class="welcome-panel">
+
+                <div class="welcome-content">
+
+                    <span class="panel-tag">
+                        AMBIENTE INTELIGENTE
+                    </span>
+
+                    <h2>Tu cocina, bajo control.</h2>
+
+                    <p>
+                        Administra tus dispositivos mediante controles
+                        manuales, reconocimiento de gestos y sonidos.
+                    </p>
+
+                    <a href="#dispositivos" class="welcome-button">
+                        Explorar dispositivos →
+                    </a>
+
+                </div>
+
+                <div class="welcome-icon">⌂</div>
+
+            </section>
+
+
+            <!-- ==================================
+                 DISPOSITIVOS
+            =================================== -->
+
+            <section class="devices-section" id="dispositivos">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">AUTOMATIZACIÓN</span>
+                        <h2>Dispositivos</h2>
+                        <p>Administra los equipos de tu cocina.</p>
+                    </div>
+
+                    <span class="device-count">
+                        03 dispositivos
+                    </span>
+
+                </div>
+
+
+                <div class="devices-grid">
+
+                    <!-- ILUMINACIÓN -->
+
+                    <article class="device-card" data-device="iluminacion">
+
+                        <div class="device-top">
+                            <div class="device-icon light-icon">☀</div>
+                            <span class="device-status">Apagado</span>
+                        </div>
+
+                        <div class="device-info">
+                            <h3>Iluminación</h3>
+                            <p>Luces principales de la cocina</p>
+                        </div>
+
+                        <button class="device-button" data-action="encender">
+                            Encender luz
+                        </button>
+
+                        <div class="gesture-info">
+                            <span>CONTROL POR SONIDO</span>
+                            <p>1 aplauso: encender · 2 aplausos: apagar</p>
+                        </div>
+
+                    </article>
+
+
+                    <!-- MICROONDAS -->
+
+                    <article class="device-card" data-device="microondas">
+
+                        <div class="device-top">
+                            <div class="device-icon microwave-icon">▣</div>
+                            <span class="device-status">Inactivo</span>
+                        </div>
+
+                        <div class="device-info">
+                            <h3>Microondas</h3>
+                            <p>Control de activación del equipo</p>
+                        </div>
+
+                        <button class="device-button" data-action="activar">
+                            Activar microondas
+                        </button>
+
+                        <div class="gesture-info">
+                            <span>CONTROL POR GESTOS</span>
+                            <p>Gesto OK: activar · Puño: desactivar</p>
+                        </div>
+
+                    </article>
+
+
+                    <!-- PUERTA -->
+
+                    <article class="device-card" data-device="puerta">
+
+                        <div class="device-top">
+                            <div class="device-icon door-icon">▤</div>
+                            <span class="device-status">Cerrada</span>
+                        </div>
+
+                        <div class="device-info">
+                            <h3>Puerta</h3>
+                            <p>Acceso principal de la cocina</p>
+                        </div>
+
+                        <button class="device-button" data-action="abrir">
+                            Abrir puerta
+                        </button>
+
+                        <div class="gesture-info">
+                            <span>CONTROL POR GESTOS</span>
+                            <p>Dos dedos: abrir · Mano abierta: cerrar</p>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 CENTRO DE INTELIGENCIA ARTIFICIAL
+            =================================== -->
+
+            <section class="ai-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">INTELIGENCIA ARTIFICIAL</span>
+                        <h2>Centro de reconocimiento</h2>
+                        <p>Controla el ambiente mediante gestos y sonidos.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="ai-grid">
+
+                    <!-- RECONOCIMIENTO DE GESTOS -->
+
+                    <section class="camara-panel" id="gestos">
+
+                        <div class="camara-header">
+
+                            <div>
+                                <span class="ai-tag">VISIÓN ARTIFICIAL</span>
+                                <h3>Control por gestos</h3>
+                                <p>Interactúa con los dispositivos usando tu mano.</p>
+                            </div>
+
+                            <span id="estadoCamara" class="estado-camara">
+                                Cámara desconectada
+                            </span>
+
+                        </div>
+
+                        <div class="camara-contenedor">
+
+                            <video id="camaraCocina" autoplay playsinline muted>
+                            </video>
+
+                            <canvas id="canvasMano"></canvas>
+
+                        </div>
+
+                        <div class="camara-controles">
+
+                            <button id="btnIniciarCamara" type="button">
+                                Iniciar cámara
+                            </button>
+
+                            <button id="btnDetenerCamara" type="button" disabled>
+                                Detener cámara
+                            </button>
+
+                        </div>
+
+                        <p id="gestoDetectado" class="gesto-detectado">
+                            Esperando reconocimiento...
+                        </p>
+
+                    </section>
+
+
+                    <!-- RECONOCIMIENTO DE AUDIO -->
+
+                    <section class="audio-panel" id="audio">
+
+                        <div class="audio-header">
+
+                            <div>
+                                <span class="ai-tag">RECONOCIMIENTO ACÚSTICO</span>
+                                <h3>Control por sonido</h3>
+                                <p>Controla la iluminación mediante aplausos.</p>
+                            </div>
+
+                            <span id="estadoMicrofono" class="estado-audio">
+                                Micrófono desconectado
+                            </span>
+
+                        </div>
+
+
+                        <div class="audio-indicador">
+
+                            <div class="audio-icono">🎙️</div>
+
+                            <div class="audio-info">
+                                <strong id="nivelAudio">
+                                    Esperando activación
+                                </strong>
+
+                                <p id="eventoAudio">
+                                    Activa el micrófono para comenzar.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="audio-controles">
+
+                            <button id="btnIniciarAudio" type="button">
+                                Activar micrófono
+                            </button>
+
+                            <button id="btnDetenerAudio" type="button" disabled>
+                                Desactivar micrófono
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 HISTORIAL DE ACTIVIDAD
+            =================================== -->
+
+            <section class="activity-section" id="actividad">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">MONITOREO</span>
+                        <h2>Actividad reciente</h2>
+                        <p>Consulta las últimas acciones ejecutadas.</p>
+                    </div>
+
+                    <button id="clear-history" class="clear-button">
+                        Limpiar historial
+                    </button>
+
+                </div>
+
+                <div id="activity-list" class="activity-list">
+
+                    <p class="empty-message">
+                        Todavía no hay acciones registradas.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- ==================================
+             PIE DE PÁGINA
+        =================================== -->
+
+        <footer class="kitchen-footer">
+
+            <div>
+                <strong>SmartHome-IA</strong>
+                <span> · Módulo de Cocina</span>
+            </div>
+
+            <a href="#inicio">Volver al inicio ↑</a>
+
+        </footer>
+
+    </div>
+
+
+    <!-- ==================================
+         SCRIPTS
+    =================================== -->
+
+    <script src="js/cocina.js"></script>
+    <script type="module" src="js/gestos.js"></script>
+    <script src="js/audio.js"></script>
+
 </body>
+
 </html>

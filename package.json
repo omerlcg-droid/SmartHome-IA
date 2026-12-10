@@ -1,0 +1,26 @@
+{
+  "name": "smarthome-ia",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SmartHome IA: aplicación web de automatización doméstica con Vite, MediaPipe y TensorFlow.js",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --open /index.html",
+    "dev:dormitorio": "vite --host 0.0.0.0 --open /Habitaciones/Dormitorio/Dormitorio.html",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "check": "node scripts/validate-dormitorio.mjs",
+    "start": "vite --host 0.0.0.0 --open /index.html"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-audio": "0.10.35",
+    "@mediapipe/tasks-vision": "0.10.35",
+    "@tensorflow/tfjs": "4.22.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
