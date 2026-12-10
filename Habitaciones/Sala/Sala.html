@@ -1,11 +1,402 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#101827">
+    <title>SmartHome IA | Sala inteligente</title>
+    <link rel="stylesheet" href="sala.css">
 </head>
 <body>
-    
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">⌂</div>
+        <div>
+            <h1>SmartHome <span>IA</span></h1>
+            <p>Control inteligente del hogar</p>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <a href="../../index.html">Inicio</a>
+        <a href="../dormitorio/dormitorio.html">Dormitorio</a>
+        <a href="../cocina/cocina.html">Cocina</a>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <section class="welcome">
+        <div>
+            <p class="eyebrow">HOGAR INTELIGENTE / AMBIENTES</p>
+            <h2>Sala inteligente</h2>
+            <p>Controla los dispositivos de tu sala mediante gestos o botones.</p>
+        </div>
+        <div class="room-live">
+            <span class="live-dot"></span>
+            Sistema de sala
+        </div>
+    </section>
+
+    <section class="room-section">
+        <div class="section-heading">
+            <div>
+                <h3>Vista de la sala</h3>
+                <p>Representación visual de los dispositivos del ambiente.</p>
+            </div>
+            <span class="simulation-tag">SIMULACIÓN 2D</span>
+        </div>
+
+        <div class="room" id="room">
+
+            <div class="room-wall">
+                <div class="wall-decoration">
+                    <span>SMART</span>
+                    <small>HOME</small>
+                </div>
+            </div>
+
+            <!-- VENTANA -->
+            <div class="window" id="window">
+                <div class="window-frame">
+                    <div class="window-glass">
+                        <div class="window-sky"></div>
+                        <div class="window-cloud cloud-one"></div>
+                        <div class="window-cloud cloud-two"></div>
+                        <div class="window-horizon"></div>
+                    </div>
+
+                    <div class="window-panel">
+                        <div class="window-glass">
+                            <div class="window-sky"></div>
+                            <div class="window-horizon"></div>
+                        </div>
+                    </div>
+
+                    <div class="window-divider"></div>
+                    <div class="window-handle"></div>
+                </div>
+                <span class="window-title">VENTANA</span>
+                <span id="windowStatus" class="device-state">CERRADA</span>
+            </div>
+
+            <!-- CUADRO DECORATIVO -->
+            <div class="wall-picture">
+                <div class="picture-art">🌿</div>
+            </div>
+
+            <!-- LÁMPARA -->
+            <div class="lamp" id="lamp">
+                <div class="lamp-wire"></div>
+                <div class="lamp-shade">
+                    <div class="lamp-bulb" id="lampBulb"></div>
+                </div>
+                <div class="lamp-glow"></div>
+            </div>
+
+            <!-- TELEVISOR -->
+            <div class="tv" id="tv">
+                <div class="tv-screen" id="tvScreen">
+                    <div class="tv-content">
+                        <span class="tv-logo">SMART TV</span>
+                        <span class="tv-message" id="tvText">EN ESPERA</span>
+                    </div>
+                </div>
+                <div class="tv-frame"></div>
+                <div class="tv-stand"></div>
+                <div class="tv-base"></div>
+                <span class="object-label">TELEVISOR</span>
+            </div>
+
+            <!-- PLANTA IZQUIERDA -->
+            <div class="plant plant-left">
+                <div class="plant-leaves">🌿</div>
+                <div class="plant-pot"></div>
+            </div>
+
+            <!-- SOFÁ -->
+            <div class="sofa">
+                <div class="sofa-back"></div>
+                <div class="sofa-cushions">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                <div class="sofa-seat"></div>
+                <div class="sofa-arm left"></div>
+                <div class="sofa-arm right"></div>
+                <div class="sofa-leg leg-left"></div>
+                <div class="sofa-leg leg-right"></div>
+            </div>
+
+            <!-- ALFOMBRA -->
+            <div class="rug"></div>
+
+            <!-- MESA -->
+            <div class="coffee-table">
+                <div class="table-top">
+                    <span>☕</span>
+                    <span>📘</span>
+                </div>
+                <div class="table-leg"></div>
+            </div>
+
+            <!-- VENTILADOR -->
+            <div class="fan" id="fan">
+                <div class="fan-head">
+                    <div class="fan-blades" id="fanBlades">
+                        <span class="blade blade-one"></span>
+                        <span class="blade blade-two"></span>
+                        <span class="blade blade-three"></span>
+                    </div>
+                    <div class="fan-center"></div>
+                    <div class="fan-cage"></div>
+                </div>
+                <div class="fan-neck"></div>
+                <div class="fan-base"></div>
+                <span class="object-label">VENTILADOR</span>
+            </div>
+
+            <!-- PLANTA DERECHA -->
+            <div class="plant plant-right">
+                <div class="plant-leaves">🪴</div>
+                <div class="plant-pot"></div>
+            </div>
+
+            <div class="floor-line"></div>
+        </div>
+    </section>
+
+    <!-- NAVEGACIÓN ENTRE AMBIENTES -->
+    <section class="navigation-panel">
+        <div>
+            <h3>Otros ambientes</h3>
+            <p>Accede a las demás habitaciones de tu hogar inteligente.</p>
+        </div>
+
+        <div class="navigation-links">
+            <a href="../dormitorio/dormitorio.html" class="room-link">
+                <span>🛏️</span>
+                <div>
+                    <strong>Dormitorio</strong>
+                    <small>Ver ambiente</small>
+                </div>
+            </a>
+
+            <a href="../cocina/cocina.html" class="room-link">
+                <span>🍳</span>
+                <div>
+                    <strong>Cocina</strong>
+                    <small>Ver ambiente</small>
+                </div>
+            </a>
+
+            <a href="../../index.html" class="room-link">
+                <span>🏠</span>
+                <div>
+                    <strong>Inicio</strong>
+                    <small>Panel principal</small>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- INSTRUCCIONES DE CONTROL INTELIGENTE -->
+    <section class="instructions-panel">
+        <div class="instructions-heading">
+            <div>
+                <h3>¿Cómo controlar tu sala?</h3>
+                <p>Utiliza gestos con tu mano para controlar los dispositivos.</p>
+            </div>
+            <span class="instructions-icon">✋</span>
+        </div>
+
+        <div class="instructions-grid">
+
+            <div class="instruction-card">
+                <div class="instruction-emoji">👍</div>
+                <div>
+                    <strong>Encender televisor</strong>
+                    <p>Levanta el pulgar hacia arriba.</p>
+                </div>
+            </div>
+
+            <div class="instruction-card">
+                <div class="instruction-emoji">👎</div>
+                <div>
+                    <strong>Apagar televisor</strong>
+                    <p>Dirige el pulgar hacia abajo.</p>
+                </div>
+            </div>
+
+            <div class="instruction-card">
+                <div class="instruction-emoji">✋</div>
+                <div>
+                    <strong>Encender ventilador</strong>
+                    <p>Muestra la palma abierta a la cámara.</p>
+                </div>
+            </div>
+
+            <div class="instruction-card">
+                <div class="instruction-emoji">✊</div>
+                <div>
+                    <strong>Apagar ventilador</strong>
+                    <p>Cierra la mano formando un puño.</p>
+                </div>
+            </div>
+
+            <div class="instruction-card">
+                <div class="instruction-emoji">➡️</div>
+                <div>
+                    <strong>Abrir ventana</strong>
+                    <p>Desplaza la mano hacia la derecha.</p>
+                </div>
+            </div>
+
+            <div class="instruction-card">
+                <div class="instruction-emoji">⬅️</div>
+                <div>
+                    <strong>Cerrar ventana</strong>
+                    <p>Desplaza la mano hacia la izquierda.</p>
+                </div>
+            </div>
+
+            <div class="instruction-card">
+                <div class="instruction-emoji">👏</div>
+                <div>
+                    <strong>Controlar iluminación</strong>
+                    <p>Un aplauso enciende y dos aplausos apagan (pendiente de integrar).</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CONTROL POR CÁMARA -->
+    <section class="control-layout">
+
+        <article class="panel camera-panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Reconocimiento de gestos</h3>
+                    <p>Coloca tu mano frente a la cámara.</p>
+                </div>
+                <span class="camera-indicator" id="cameraStatus">Desactivada</span>
+            </div>
+
+            <div class="camera-container">
+                <video id="camera" autoplay muted playsinline></video>
+                <div class="camera-placeholder" id="cameraPlaceholder">
+                    <span class="camera-icon">📷</span>
+                    <strong>Cámara desactivada</strong>
+                    <small>Presiona el botón para iniciar</small>
+                </div>
+            </div>
+
+            <div class="camera-info">
+                <div>
+                    <span class="info-label">Mano detectada</span>
+                    <strong id="handStatus">Sin detectar</strong>
+                </div>
+                <div>
+                    <span class="info-label">Gesto identificado</span>
+                    <strong id="gestureName">Ninguno</strong>
+                </div>
+            </div>
+
+            <button class="primary-button" id="cameraBtn" type="button">
+                Activar cámara
+            </button>
+
+            <p class="camera-help">
+                TV: pulgar arriba/abajo. Ventilador: palma abierta/puño.
+                Ventana: desplaza la mano horizontalmente.
+            </p>
+        </article>
+
+        <!-- CONTROLES MANUALES -->
+        <article class="panel devices-panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Control de dispositivos</h3>
+                    <p>También puedes utilizar los controles manuales.</p>
+                </div>
+                <span class="manual-tag">MANUAL</span>
+            </div>
+
+            <div class="device-control">
+                <div class="device-icon lamp-icon">💡</div>
+                <div class="device-details">
+                    <strong>Iluminación</strong>
+                    <span id="lampStatus">Apagada</span>
+                </div>
+                <button class="toggle-button" id="lampBtn" type="button">
+                    Encender
+                </button>
+            </div>
+
+            <div class="device-control">
+                <div class="device-icon tv-icon">📺</div>
+                <div class="device-details">
+                    <strong>Televisor</strong>
+                    <span id="tvStatus">Apagado</span>
+                </div>
+                <button class="toggle-button" id="tvBtn" type="button">
+                    Encender
+                </button>
+            </div>
+
+            <div class="device-control">
+                <div class="device-icon fan-icon">🌀</div>
+                <div class="device-details">
+                    <strong>Ventilador</strong>
+                    <span id="fanStatus">Apagado</span>
+                </div>
+                <button class="toggle-button" id="fanBtn" type="button">
+                    Encender
+                </button>
+            </div>
+
+            <div class="device-control">
+                <div class="device-icon window-icon">🪟</div>
+                <div class="device-details">
+                    <strong>Ventana</strong>
+                    <span id="windowControlStatus">Cerrada</span>
+                </div>
+                <div class="window-buttons">
+                    <button class="mini-button" id="windowOpenBtn" type="button">Abrir</button>
+                    <button class="mini-button close-button" id="windowCloseBtn" type="button">Cerrar</button>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- HISTORIAL -->
+    <section class="panel history-panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Historial de actividad</h3>
+                <p>Registro de las acciones realizadas en la sala.</p>
+            </div>
+            <button class="clear-button" id="clearHistory" type="button">
+                Limpiar historial
+            </button>
+        </div>
+
+        <ul class="history-list" id="historyList">
+            <li class="empty-history">Todavía no hay acciones registradas.</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>SmartHome IA · Sistema de simulación de hogar inteligente</p>
+</footer>
+
+<script type="module" src="sala.js"></script>
 </body>
 </html>
