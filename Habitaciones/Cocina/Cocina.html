@@ -1,11 +1,203 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#101827">
+    <title>SmartHome-IA | Cocina</title>
+    <link rel="stylesheet" href="css/cocina.css">
 </head>
+
 <body>
-    
+
+    <div class="kitchen-container">
+
+        <header class="kitchen-header">
+            <div>
+                <span class="eyebrow">SMARTHOME-IA / AMBIENTES</span>
+                <h1>Cocina</h1>
+                <p>Control inteligente de tu espacio</p>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                Sistema activo
+            </div>
+        </header>
+
+        <section class="welcome-panel">
+            <div>
+                <span class="panel-tag">CONTROL INTELIGENTE</span>
+                <h2>Tu cocina, bajo control.</h2>
+                <p>Administra tus dispositivos mediante controles o reconocimiento de gestos y sonidos.</p>
+            </div>
+            <div class="welcome-icon">⌂</div>
+        </section>
+
+        <section class="devices-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">AUTOMATIZACIÓN</span>
+                    <h2>Dispositivos</h2>
+                </div>
+                <span class="device-count">03 dispositivos</span>
+            </div>
+
+            <div class="devices-grid">
+
+                <article class="device-card" data-device="iluminacion">
+                    <div class="device-top">
+                        <div class="device-icon light-icon">☀</div>
+                        <span class="device-status">Apagado</span>
+                    </div>
+
+                    <div class="device-info">
+                        <h3>Iluminación</h3>
+                        <p>Luces principales de la cocina</p>
+                    </div>
+
+                    <button class="device-button" data-action="encender">
+                        Encender luz
+                    </button>
+
+                    <div class="gesture-info">
+                        <span>CONTROL POR SONIDO</span>
+                        <p>1 aplauso: encender · 2 aplausos: apagar</p>
+                    </div>
+                </article>
+
+                <article class="device-card" data-device="microondas">
+                    <div class="device-top">
+                        <div class="device-icon microwave-icon">▣</div>
+                        <span class="device-status">Inactivo</span>
+                    </div>
+
+                    <div class="device-info">
+                        <h3>Microondas</h3>
+                        <p>Control de activación del equipo</p>
+                    </div>
+
+                    <button class="device-button" data-action="activar">
+                        Activar microondas
+                    </button>
+
+                    <div class="gesture-info">
+                        <span>CONTROL POR GESTOS</span>
+                        <p>Gesto OK: activar · Puño: desactivar</p>
+                    </div>
+                </article>
+
+                <article class="device-card" data-device="puerta">
+                    <div class="device-top">
+                        <div class="device-icon door-icon">▤</div>
+                        <span class="device-status">Cerrada</span>
+                    </div>
+
+                    <div class="device-info">
+                        <h3>Puerta</h3>
+                        <p>Acceso principal de la cocina</p>
+                    </div>
+
+                    <button class="device-button" data-action="abrir">
+                        Abrir puerta
+                    </button>
+
+                    <div class="gesture-info">
+                        <span>CONTROL POR GESTOS</span>
+                        <p>Dos dedos: abrir · Mano abierta: cerrar</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="camara-panel">
+            <div class="camara-header">
+                <div>
+                    <h2>Control por gestos</h2>
+                    <p>Interactúa con los dispositivos usando tu mano.</p>
+                </div>
+                <span id="estadoCamara" class="estado-camara">
+                    Cámara desconectada
+                </span>
+            </div>
+
+            <div class="camara-contenedor">
+                <video id="camaraCocina" autoplay playsinline muted></video>
+                <canvas id="canvasMano"></canvas>
+            </div>
+
+            <div class="camara-controles">
+                <button id="btnIniciarCamara" type="button">
+                    Iniciar cámara
+                </button>
+
+                <button id="btnDetenerCamara" type="button" disabled>
+                    Detener cámara
+                </button>
+            </div>
+
+            <p id="gestoDetectado" class="gesto-detectado">
+                Esperando reconocimiento...
+            </p>
+        </section>
+
+
+        <section class="audio-panel">
+            <div class="audio-header">
+                <div>
+                    <h2>Control por sonido</h2>
+                    <p>Enciende o apaga la iluminación con un aplauso.</p>
+                </div>
+
+                <span id="estadoMicrofono" class="estado-audio">
+                    Micrófono desconectado
+                </span>
+            </div>
+
+            <div class="audio-indicador">
+                <div class="audio-icono">🎙️</div>
+                <div class="audio-info">
+                    <strong id="nivelAudio">Esperando activación</strong>
+                    <p id="eventoAudio">Activa el micrófono para comenzar.</p>
+                </div>
+            </div>
+
+            <div class="audio-controles">
+                <button id="btnIniciarAudio" type="button">
+                    Activar micrófono
+                </button>
+
+                <button id="btnDetenerAudio" type="button" disabled>
+                    Desactivar micrófono
+                </button>
+            </div>
+        </section>
+
+        <section class="activity-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">MONITOREO</span>
+                    <h2>Actividad reciente</h2>
+                </div>
+                <button id="clear-history" class="clear-button">Limpiar</button>
+            </div>
+
+            <div id="activity-list" class="activity-list">
+                <p class="empty-message">Todavía no hay acciones registradas.</p>
+            </div>
+        </section>
+
+        <footer class="kitchen-footer">
+            SmartHome-IA · Módulo de Cocina
+        </footer>
+
+    </div>
+
+    <script src="js/cocina.js"></script>
+    <script type="module" src="js/gestos.js"></script>
+    <script src="js/audio.js"></script>
 </body>
+
 </html>
